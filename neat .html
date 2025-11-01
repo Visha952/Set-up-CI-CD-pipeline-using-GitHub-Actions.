@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Up CI/CD Pipeline using GitHub Actions</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #eaeaea;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #1e1e1e;
+      margin: 40px;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+      max-width: 700px;
+    }
+
+    h1 {
+      color: #ffffff;
+      border-bottom: 2px solid #444;
+      padding-bottom: 10px;
+      font-size: 1.8em;
+    }
+
+    h2 {
+      color: #00aaff;
+      margin-top: 25px;
+      font-size: 1.3em;
+    }
+
+    ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+
+    code, pre {
+      background-color: #2c2c2c;
+      color: #00ff88;
+      padding: 10px;
+      display: block;
+      border-radius: 6px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      font-size: 0.95em;
+    }
+
+    .highlight {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Set Up CI/CD Pipeline using GitHub Actions</h1>
+
+    <h2>Objective</h2>
+    <p>
+      Understand how to automate testing and deployment using GitHub Actions. 
+      Learn to trigger workflows on code pushes, run tests automatically, and 
+      deploy artifacts to your hosting environment.
+    </p>
+
+    <h2>Task Description</h2>
+    <p>Create a <span class="highlight">.github/workflows/main.yml</span> file in your repository. Configure it to:</p>
+    <ul>
+      <li>Trigger on every push to the <span class="highlight">main</span> branch.</li>
+      <li>Set up Node.js in the runner environment.</li>
+      <li>Install dependencies and run tests (<code>npm test</code>).</li>
+      <li>Build the project (<code>npm run build</code>).</li>
+      <li>Optionally, deploy artifacts to GitHub Pages, Netlify, or S3 using appropriate actions.</li>
+    </ul>
+
+    <pre>
+name: Node.js CI/CD Pipeline
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build project
+        run: npm run build
+
+      # Optional Deployment Step
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
+    </pre>
+
+    <h2>Expected Output</h2>
+    <ul>
+      <li>A fully automated GitHub Actions workflow that runs tests and builds the app on every push.</li>
+      <li>Visible workflow status in the repository’s <span class="highlight">Actions</span> tab.</li>
+      <li>Automatic deployment (if configured).</li>
+    </ul>
+  </div>
+</body>
+</html>
